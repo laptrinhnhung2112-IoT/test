@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0d211b" />
+    <title>Verdant — Smart Greenhouse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="ambient a1"></div>
+    <div class="ambient a2"></div>
+    <main id="authView" class="auth-wrap">
+      <section class="auth-art">
+        <div class="brand">
+          <span class="brand-mark">✳</span> VERDANT<span class="brand-sub"
+            >/ CONTROL SYSTEMS</span
+          >
+        </div>
+        <div class="art-copy">
+          <p class="eyebrow">A SMALLER FOOTPRINT. A SMARTER FUTURE.</p>
+          <h1>Let nature<br /><em>thrive.</em></h1>
+          <p class="muted">Một hệ sinh thái xanh, nằm gọn trong tầm tay bạn.</p>
+        </div>
+        <div class="art-foot">
+          <span>FIELD NOTES / 01</span><span>EST. 2026</span>
+        </div>
+      </section>
+      <section class="auth-panel">
+        <div class="auth-card">
+          <div class="mobile-brand">✳ VERDANT</div>
+          <p class="eyebrow">GREENHOUSE ACCESS</p>
+          <h2 id="authTitle">Chào mừng trở lại.</h2>
+          <p class="muted" id="authHint">
+            Đăng nhập để kết nối với khu vườn của bạn.
+          </p>
+          <form id="authForm">
+            <label
+              >Email<input
+                id="email"
+                type="email"
+                autocomplete="email"
+                required
+                placeholder="you@example.com"
+            /></label>
+            <label
+              >Mật khẩu<input
+                id="password"
+                type="password"
+                autocomplete="current-password"
+                minlength="6"
+                required
+                placeholder="••••••••"
+            /></label>
+            <button class="primary wide" id="authSubmit">
+              Đăng nhập <span>↗</span>
+            </button>
+          </form>
+          <p class="auth-switch">
+            <span id="switchText">Chưa có tài khoản?</span>
+            <button class="text-btn" id="switchAuth">Tạo tài khoản</button>
+          </p>
+          <p class="notice" id="authMessage" role="status"></p>
+        </div>
+        <div class="auth-bottom">SECURE ACCESS · FIREBASE AUTHENTICATION</div>
+      </section>
+    </main>
+
+    <main id="appView" class="app-shell hidden">
+      <aside class="sidebar">
+        <a class="brand" href="#"><span class="brand-mark">✳</span> VERDANT</a>
+        <div class="side-label">WORKSPACE</div>
+        <button class="nav-item active" data-target="overview">
+          <span>◫</span> Tổng quan
+        </button>
+        <button class="nav-item" data-target="controls">
+          <span>⌘</span> Điều khiển
+        </button>
+        <button class="nav-item" data-target="history">
+          <span>⌁</span> Lịch sử dữ liệu
+        </button>
+        <button class="nav-item" data-target="camera">
+          <span>▧</span> Camera
+        </button>
+        <div class="sidebar-bottom">
+          <div class="profile">
+            <div class="avatar">V</div>
+            <div>
+              <b id="userEmail">User</b><small>Greenhouse member</small>
+            </div>
+          </div>
+          <button class="nav-item logout" id="logoutBtn">↗ Đăng xuất</button>
+        </div>
+      </aside>
+      <section class="main-area">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">YOUR PRIVATE ECOSYSTEM</p>
+            <h1 id="pageTitle">Tổng quan</h1>
+          </div>
+          <div class="top-actions">
+            <span class="live-pill"
+              ><i></i><span id="connectionText">Đang kết nối</span></span
+            >
+            <div class="date-chip" id="todayLabel"></div>
+          </div>
+        </header>
+
+        <section id="overview" class="page active">
+          <div class="hero">
+            <div>
+              <p class="eyebrow light">MONITORING / GREENHOUSE 01</p>
+              <h2>Khu vườn đang<br /><em>thở cùng bạn.</em></h2>
+              <p>Những chỉ số mới nhất từ hệ thống cảm biến.</p>
+            </div>
+            <div class="hero-orbit">
+              <div class="orbit-ring"></div>
+              <div class="plant">♧</div>
+              <span class="orbit-caption">GROW<br />WITH CARE</span>
+            </div>
+            <div class="hero-meta">
+              <span>DEVICE NETWORK</span><b>ESP32 · STM32 · ESP8266</b>
+            </div>
+          </div>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">LIVE TELEMETRY</p>
+              <h3>Môi trường nhà kính</h3>
+            </div>
+            <span class="updated" id="lastUpdated">Chưa có dữ liệu</span>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card">
+              <div class="metric-top">
+                <span>NHIỆT ĐỘ</span><span class="metric-icon">℃</span>
+              </div>
+              <div class="metric-value">
+                <strong id="temperature">--</strong><small>°C</small>
+              </div>
+              <div class="metric-foot">Không khí · DHT22</div>
+              <div class="metric-line"><i style="width: 68%"></i></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top">
+                <span>ĐỘ ẨM KHÔNG KHÍ</span><span class="metric-icon">◌</span>
+              </div>
+              <div class="metric-value">
+                <strong id="humidity">--</strong><small>%</small>
+              </div>
+              <div class="metric-foot">Không khí · DHT22</div>
+              <div class="metric-line"><i style="width: 54%"></i></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top">
+                <span>ĐỘ ẨM ĐẤT</span><span class="metric-icon">⌁</span>
+              </div>
+              <div class="metric-value">
+                <strong id="soil">--</strong><small>%</small>
+              </div>
+              <div class="metric-foot">Vùng rễ · Soil probe</div>
+              <div class="metric-line">
+                <i id="soilBar" style="width: 0%"></i>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top">
+                <span>ÁNH SÁNG</span><span class="metric-icon">☼</span>
+              </div>
+              <div class="metric-value">
+                <strong id="light">--</strong><small>raw</small>
+              </div>
+              <div class="metric-foot">Photoresistor · STM32 ADC</div>
+              <div class="metric-line"><i style="width: 42%"></i></div>
+            </article>
+          </div>
+          <div class="lower-grid">
+            <article class="panel chart-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">ENVIRONMENT / TREND</p>
+                  <h3>Diễn biến môi trường</h3>
+                </div>
+                <span class="tag">REALTIME</span>
+              </div>
+              <canvas id="trendChart" height="125"></canvas>
+            </article>
+            <article class="panel status-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">HARDWARE STATUS</p>
+                  <h3>Thiết bị</h3>
+                </div>
+                <span class="status-dot"></span>
+              </div>
+              <div class="device-row">
+                <span class="device-symbol">◉</span>
+                <div>
+                  <b>ESP32 Gateway</b><small>Trung tâm điều khiển</small>
+                </div>
+                <span class="state" id="espState">--</span>
+              </div>
+              <div class="device-row">
+                <span class="device-symbol">◌</span>
+                <div>
+                  <b>ESP8266 Actuator</b><small>Quạt · Servo · Đèn</small>
+                </div>
+                <span class="state" id="esp8266State">--</span>
+              </div>
+              <div class="device-row">
+                <span class="device-symbol">⌁</span>
+                <div><b>STM32 Sensor</b><small>Cảm biến ánh sáng</small></div>
+                <span class="state" id="stmState">--</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="controls" class="page">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">REMOTE OPERATIONS</p>
+              <h3>Điều khiển thiết bị</h3>
+              <p class="muted">Lệnh được gửi qua Firebase đến ESP32 Gateway.</p>
+            </div>
+            <span class="tag">REMOTE</span>
+          </div>
+          <div class="control-grid">
+            <article class="control-card">
+              <div class="control-art water">≈</div>
+              <div>
+                <p class="eyebrow">IRRIGATION / ESP32</p>
+                <h3>Máy bơm tưới</h3>
+                <p class="muted">Tưới nước cho vùng rễ.</p>
+              </div>
+              <label class="switch"
+                ><input type="checkbox" data-command="pump" /><span></span
+              ></label>
+              <div class="control-state" id="pumpState">OFF</div>
+            </article>
+            <article class="control-card">
+              <div class="control-art fan">✺</div>
+              <div>
+                <p class="eyebrow">AIRFLOW / ESP8266</p>
+                <h3>Quạt thông gió</h3>
+                <p class="muted">Lưu thông không khí.</p>
+              </div>
+              <label class="switch"
+                ><input type="checkbox" data-command="fan" /><span></span
+              ></label>
+              <div class="control-state" id="fanState">OFF</div>
+            </article>
+            <article class="control-card">
+              <div class="control-art light">☼</div>
+              <div>
+                <p class="eyebrow">GROW LIGHT / ESP8266</p>
+                <h3>Đèn chiếu sáng</h3>
+                <p class="muted">Bổ sung ánh sáng cho cây.</p>
+              </div>
+              <label class="switch"
+                ><input type="checkbox" data-command="light" /><span></span
+              ></label>
+              <div class="control-state" id="lightState">OFF</div>
+            </article>
+            <article class="control-card servo-card">
+              <div class="control-art servo">⌁</div>
+              <div>
+                <p class="eyebrow">VENT / ESP8266</p>
+                <h3>Cửa thông gió</h3>
+                <p class="muted">Điều chỉnh góc servo.</p>
+              </div>
+              <div class="servo-value">
+                <strong id="servoValue">90</strong><small>DEG</small>
+              </div>
+              <input
+                id="servoSlider"
+                class="range"
+                type="range"
+                min="0"
+                max="180"
+                value="90"
+              />
+              <div class="range-labels">
+                <span>Đóng · 0°</span><span>Mở · 180°</span>
+              </div>
+            </article>
+          </div>
+          <div class="safety-note">
+            ⚠ <b>An toàn:</b> Không bật máy bơm khi bể cạn. Bản hiện tại chưa có
+            cảm biến mực nước; hãy giám sát trực tiếp khi chạy thử.
+          </div>
+        </section>
+
+        <section id="history" class="page">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">DATA LOG</p>
+              <h3>Lịch sử cảm biến</h3>
+              <p class="muted">Các mẫu telemetry gần nhất.</p>
+            </div>
+          </div>
+          <article class="panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Thời gian</th>
+                    <th>Nhiệt độ</th>
+                    <th>Độ ẩm KK</th>
+                    <th>Độ ẩm đất</th>
+                    <th>Ánh sáng raw</th>
+                  </tr>
+                </thead>
+                <tbody id="historyRows">
+                  <tr>
+                    <td colspan="5">Đang chờ dữ liệu...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="camera" class="page">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">LIVE MONITORING / ESP32-CAM</p>
+              <h3>Giám sát nhà kính</h3>
+              <p class="muted">Hình ảnh mới nhất từ camera ESP32-CAM.</p>
+            </div>
+            <span class="tag" id="cameraLiveStatus">WAITING</span>
+          </div>
+
+          <!-- CAMERA LATEST IMAGE -->
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">CAMERA / LATEST IMAGE</p>
+                <h3>Hình ảnh hiện tại</h3>
+              </div>
+
+              <button class="primary" id="refreshCamera">Làm mới ↻</button>
+            </div>
+
+            <div class="camera-live-wrap">
+              <img id="latestCamera" src="data:," alt="ESP32-CAM Greenhouse" />
+            </div>
+
+            <div class="camera-info">
+              <span>Trạng thái: <b id="cameraStatus">Đang kết nối...</b></span>
+              <span>Cập nhật: <b id="cameraUpdated">Đang chờ ảnh...</b></span>
+            </div>
+          </article>
+
+          <!-- IMAGE HISTORY: GIỮ FIREBASE STORAGE -->
+          <div class="section-heading" style="margin-top: 28px">
+            <div>
+              <p class="eyebrow">VISUAL DIARY / ESP32-CAM</p>
+              <h3>Lịch sử hình ảnh</h3>
+              <p class="muted">Các hình ảnh đã được lưu trên máy tính.</p>
+            </div>
+            <button class="primary" id="refreshCameraHistory">
+              Làm mới lịch sử ↻
+            </button>
+          </div>
+
+          <div class="camera-grid" id="cameraGrid">
+            <div class="camera-empty">
+              ▧
+              <p>Chưa có ảnh nào được tải lên.</p>
+            </div>
+          </div>
+        </section>
+        <footer class="footer">
+          <span>✳ VERDANT / SMART GREENHOUSE</span
+          ><span>GROW CONSCIOUSLY · 2026</span>
+        </footer>
+      </section>
+    </main>
+    <div class="toast" id="toast"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
